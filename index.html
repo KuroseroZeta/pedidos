@@ -388,10 +388,38 @@ function lastN(){try{return parseInt(localStorage.getItem(dayKey())||'0',10)||0}
 function saveN(n){try{localStorage.setItem(dayKey(),String(n))}catch(e){}}
 const placeTxt=()=>NO_NUM.includes(S.place)?S.place:S.place+' '+S.num;
 function payTxt(){if(S.pay==='QR')return 'QR';if(S.pay==='Justo')return 'Efectivo justo';const v=(parseFloat(S.cash)||0)-total();return 'Efectivo, cambio de '+S.cash+' Bs'+(v>=0?' (vuelto: '+v+' Bs)':'');}
+
+/* Recordatorio para los locales: sale en cada pedido, elegido al azar (nunca el mismo dos veces seguidas). */
+const RECORDATORIOS=[
+ '📌 Recordatorio: todo pedido para el cyber debe quedar anotado en este grupo, también los que el delivery trae en persona o llegan por otro grupo.',
+ '📌 Para seguir trabajando juntos, cualquier pedido entregado en el establecimiento tiene que registrarse aquí, venga de donde venga.',
+ '📌 Aviso amable: los pedidos que lleguen por fuera de este grupo también deben anotarse aquí; si no se registran, la colaboración podría suspenderse.',
+ '📌 Gracias por anotar aquí todos los pedidos, incluidos los que el delivery lleva directo o vienen de otro grupo.',
+ '📌 Si un pedido se entrega en persona o se coordina por otro chat, igual debe quedar registrado en este grupo.',
+ '📌 Les recordamos: todo lo que se entrega en el cyber se anota aquí, sin excepción.',
+ '📌 Un pedido que no está en este grupo es un pedido que no se puede controlar. Por favor, anoten todos.',
+ '📌 Importante: los pedidos que hagan los clientes por su cuenta o por otro grupo también se registran aquí.',
+ '📌 Para mantener la colaboración con el establecimiento, cada entrega debe estar anotada en este grupo.',
+ '📌 ¿Llegó un pedido por otro lado? Anótalo aquí también, por favor.',
+ '📌 Todos los pedidos cuentan: los de este grupo, los que se llevan en persona y los de otros grupos. Todos se anotan aquí.',
+ '📌 Les pedimos registrar aquí cualquier entrega en el cyber, aunque el pedido no haya salido de este grupo.',
+ '📌 Recuerden: si el delivery trae algo que no se pidió por aquí, igual debe anotarlo en este grupo.',
+ '📌 Este grupo es el registro oficial de pedidos. Lo que no se anota aquí puede afectar la colaboración.',
+ '📌 Gracias por su trabajo. Recuerden que toda entrega, por cualquier medio, se anota en este grupo.',
+ '📌 Pedido en persona, por llamada o por otro grupo: también se anota aquí.',
+ '📌 La colaboración continúa mientras todos los pedidos queden registrados en este grupo. ¡Gracias por su apoyo!',
+ '📌 Por favor, no se olviden de anotar aquí los pedidos que se entregan directo a los clientes.',
+ '📌 Cada pedido que entra al cyber debe tener su mensaje en este grupo, aunque se haya pedido por otro lado.',
+ '📌 Aviso: las entregas que no se registran en este grupo pueden llevar a suspender la colaboración con el establecimiento.'
+];
+function pickRecordatorio(){let last=-1;try{last=parseInt(localStorage.getItem('amq:rec')??'-1',10)}catch(e){}
+  let i;do{i=Math.floor(Math.random()*RECORDATORIOS.length);}while(i===last&&RECORDATORIOS.length>1);
+  try{localStorage.setItem('amq:rec',String(i))}catch(e){}return RECORDATORIOS[i];}
 function message(){
-  return ['LOCAL: '+L().short,'TURNO: '+S.turno+' - PEDIDO N° '+S.n,'LUGAR: '+placeTxt(),'PEDIDO:',
-   ...S.cart.map(l=>{const it=findItem(l.id),d=det(l);return '- '+l.q+' x '+(it.msg||it.n)+' ('+linePrice(l)+' Bs)'+(d.length?' - '+d.join(', '):'');}),
-   'TOTAL: '+total()+' Bs','PAGO: '+payTxt(),'NOTA: '+(S.nota.trim()||'ninguna'),'(Pedido hecho por el cliente desde la app)'].join('\n');
+  const ic=S.local==='pachas'?'🍗':'☕', nota=S.nota.trim(), rec=S.rec||'';
+  return [ic+' *'+L().short+' · PEDIDO N° '+S.n+'*','🕒 Turno '+S.turno.toLowerCase(),'📍 *'+placeTxt()+'*','',
+   ...S.cart.map(l=>{const it=findItem(l.id),d=det(l);return '• '+l.q+' x '+(it.msg||it.n)+' ('+linePrice(l)+' Bs)'+(d.length?' – '+d.join(', '):'');}),
+   '','💰 *TOTAL: '+total()+' Bs*','💳 Pago: '+payTxt(),...(nota?['📝 Nota: '+nota]:[]),...(rec?['',rec]:[])].join('\n');
 }
 function waLink(){
   const ph=WA_PHONE[S.local]||'', txt=encodeURIComponent(message()), web='https://wa.me/'+ph+'?text='+txt;
@@ -499,7 +527,7 @@ $('nota').oninput=e=>{S.nota=e.target.value;};
 ['otro','nota'].forEach(id=>{$(id).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur();}};$(id).onfocus=e=>setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),300);});
 /* Si el teclado aparece, mantener visible el campo activo */
 if(window.visualViewport){visualViewport.addEventListener('resize',()=>{const a=document.activeElement;if(a&&a.tagName==='INPUT')setTimeout(()=>a.scrollIntoView({block:'center'}),50);});}
-$('toSum').onclick=()=>{S.turno=turnoAuto();S.n=lastN()+1;renderReview();show('review');};
+$('toSum').onclick=()=>{S.turno=turnoAuto();S.n=lastN()+1;S.rec=pickRecordatorio();renderReview();show('review');};
 
 /* CONFIRMAR */
 function renderReview(){

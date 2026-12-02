@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#1E1B19">
 <title>Aquí Me Quedo · Pedidos</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pedidos AMQ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -157,6 +163,8 @@ input.txt{width:100%;font:600 17px Inter,sans-serif;padding:14px;border-radius:1
 #done h2{font:700 38px Fredoka,sans-serif;margin:6px 0 0}
 #done p{margin:0;font-size:17px;color:#E2F5E9;max-width:420px;line-height:1.45}
 #done .num{font:700 22px Fredoka,sans-serif;background:#ffffff1f;border-radius:14px;padding:10px 18px}
+.offline{position:fixed;left:0;right:0;top:0;z-index:40;background:#B45309;color:#fff;font-weight:700;font-size:13px;text-align:center;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;display:none}
+.offline.on{display:block}
 .toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:30;display:none;box-shadow:0 10px 30px #0005;white-space:nowrap}
 @media (min-width:820px){.rail{width:118px}.cat img{width:74px;height:74px}.cat{font-size:13px}.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.sheet{border-radius:28px;margin-bottom:4vh}.veil{align-items:center}.locs{gap:22px}.loc b{font-size:28px}}
 </style>
@@ -245,6 +253,7 @@ input.txt{width:100%;font:600 17px Inter,sans-serif;padding:14px;border-radius:1
 <div class="veil" id="veil"><div class="sheet" id="sheet"></div></div>
 <div class="veil" id="idle" style="align-items:center"><div class="sheet" style="border-radius:28px;max-width:400px;text-align:center"><div class="in"><h3>¿Sigues ahí?</h3><p class="desc">Tu pedido se cancelará en <b id="idleN">15</b> segundos.</p><button class="btn green" id="stay" style="width:100%">Sí, sigo aquí</button></div></div></div>
 <div class="veil" id="staffV"><div class="staff" id="staff"></div></div>
+<div class="offline" id="offline">Sin internet: puedes armar el pedido, pero para enviarlo hace falta conexión.</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -580,16 +589,28 @@ function renderStaff(){
   const cl=getClosed();
   for(const [lk,loc] of Object.entries(LOCALES)){const c=cl.includes(lk);h+=`<h4>${loc.name}</h4><div class="srow" style="background:#fff;border-radius:12px;padding:10px;border:2px solid var(--line)"><span>El local hoy está…</span><button class="tg ${c?'off':''}" data-cl="${lk}">${c?'Cerrado':'Abierto'}</button></div>`;
     loc.cats.forEach(c=>c.items.forEach(it=>{const k=lk+':'+it.id,o=out.includes(k);h+=`<div class="srow"><span>${it.n}</span><button class="tg ${o?'off':''}" data-sk="${k}">${o?'Agotado':'Disponible'}</button></div>`;}));}
+  h+=`<h4>App</h4><div class="srow"><span>${isStandalone()?'Ya está instalada en este celular ✓':(installEvt?'Instalar como app en este celular':'Para instalar: menú ⋮ de Chrome → Instalar app')}</span>${!isStandalone()&&installEvt?'<button class="tg" id="instBtn">Instalar</button>':''}</div>`;
   h+=`<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px"><button class="btn light" id="allOn">Marcar todo como disponible</button><button class="btn dark" id="stClose">Listo</button></div>`;
   $('staff').innerHTML=h;
   $('staff').querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const a=getOut(),k=b.dataset.sk,i=a.indexOf(k);i<0?a.push(k):a.splice(i,1);setOut(a);renderStaff();});
   $('staff').querySelectorAll('[data-cl]').forEach(b=>b.onclick=()=>{const a=getClosed(),k=b.dataset.cl,i=a.indexOf(k);i<0?a.push(k):a.splice(i,1);setClosed(a);renderStaff();paintLocs();});
   $('allOn').onclick=()=>{setOut([]);renderStaff();};
+  if($('instBtn'))$('instBtn').onclick=async()=>{installEvt.prompt();try{await installEvt.userChoice;}catch(e){}installEvt=null;renderStaff();};
   $('stClose').onclick=()=>{$('staffV').classList.remove('on');toast('Cambios guardados');};
 }
 $('staffV').onclick=e=>{if(e.target.id==='staffV')$('staffV').classList.remove('on');};
 
-reset();paintLocs();
+/* APP INSTALABLE Y SIN INTERNET */
+let installEvt=null;
+const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;});
+window.addEventListener('appinstalled',()=>{installEvt=null;toast('App instalada');});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+function netState(){const off=!navigator.onLine;$('offline').classList.toggle('on',off);const a=$('send');if(a){a.style.opacity=off?.45:'';a.style.pointerEvents=off?'none':'';}}
+window.addEventListener('online',()=>{netState();toast('Conexión recuperada');});
+window.addEventListener('offline',netState);
+
+reset();paintLocs();netState();
 </script>
 </body>
 </html>

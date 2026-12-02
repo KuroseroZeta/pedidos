@@ -1,0 +1,17 @@
+{
+  "name": "Aquí Me Quedo · Pedidos",
+  "short_name": "Pedidos AMQ",
+  "description": "Pide de Pollos Pachas y Café Vital sin moverte de tu lugar.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1E1B19",
+  "theme_color": "#1E1B19",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

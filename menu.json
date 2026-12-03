@@ -1,0 +1,96 @@
+{
+ "_LEEME": [
+  "Este archivo controla el menú de la app. Edítalo en GitHub (lápiz ✏️) y toca 'Commit changes'.",
+  "Precios: 'pr' es el precio. En Pachas, [26, 29] = [con arroz/fideo/mixto, con solo papa]; null en el segundo = no hay solo papa.",
+  "Un producto con \"pr\": null aparece como 'Muy pronto' y no se puede pedir.",
+  "agotados: lista de 'local:id', ej. \"cafe:palta\". cerrados: \"pachas\" o \"cafe\". Se ven en todos los celulares.",
+  "promo: texto de la promoción del día (vacío = no se muestra).",
+  "telefonos: número de WhatsApp de cada local con 591 adelante, ej. \"59171234567\". Vacío = WhatsApp pide elegir el chat.",
+  "qr: nombre de la imagen del QR de pago de cada local, subida al mismo repositorio.",
+  "Opciones disponibles para 'o': G4, G3, P1, P2, PE, SOPA, SALSA, AZUCAR, AZ_DES, BASE, MATE, ADER",
+  "Si algo queda mal escrito, la app usa el menú que trae por dentro. Para revisar el archivo puedes usar jsonlint.com."
+ ],
+ "telefonos": {"pachas": "", "cafe": ""},
+ "promo": "",
+ "agotados": [],
+ "cerrados": [],
+ "tiempos": {"pachas": "15 a 20 minutos", "cafe": "10 a 15 minutos"},
+ "tiempo_extra": {"ids": ["pachas:al6", "pachas:al8", "pachas:al12", "pachas:alcono", "pachas:c2", "pachas:c4", "pachas:c6", "pachas:c1"], "texto": "Las alitas y los cuellitos se fríen al momento: pueden tardar unos 10 minutos más."},
+ "qr": {"pachas": "qr-pachas.png", "cafe": "qr-cafe.png"},
+ "sugerencias": {"pachas": ["lim", "dur", "moc", "ppostre"], "cafe": ["cafe", "te", "cocoa", "fcafe"]},
+ "sugerir_en": {"pachas": ["broaster", "alitas", "pipocas", "salchi", "cuellos"], "cafe": ["sand"]},
+ "locales": {
+  "pachas": {"name": "Pollos Pachas", "short": "PACHAS", "sub": "El verdadero sabor del pollo", "cats": [
+   {"id": "broaster", "name": "Broaster", "img": "b18", "items": [
+    {"id": "b18", "fav": true, "n": "Broaster 1/8", "pr": [26, 29], "img": "b18", "d": "Una presa: ala, pecho, pierna o muslo.", "o": ["P1", "G4", "SOPA", "SALSA"]},
+    {"id": "b14", "n": "Broaster 1/4", "pr": [34, 37], "img": "b14", "d": "Dos presas: ala y pecho, o pierna y muslo.", "o": ["P2", "G4", "SOPA", "SALSA"]},
+    {"id": "best", "fav": true, "n": "Broaster estudiantil / económico", "msg": "Broaster estudiantil", "pr": [17, null], "img": "best", "d": "Pierna o muslo con arroz, fideo o mixto.", "o": ["PE", "G3", "SOPA", "SALSA"]}
+   ]},
+   {"id": "alitas", "name": "Alitas", "img": "al6", "items": [
+    {"id": "al6", "n": "6 alitas", "msg": "Plato de 6 alitas", "pr": [29, 32], "img": "al6", "d": "Plato con 6 alitas.", "o": ["G4", "SOPA", "SALSA"]},
+    {"id": "al8", "n": "8 alitas", "msg": "Plato de 8 alitas", "pr": [32, 35], "img": "al8", "d": "Plato con 8 alitas.", "o": ["G4", "SOPA", "SALSA"]},
+    {"id": "al12", "n": "12 alitas", "msg": "Plato de 12 alitas", "pr": [44, 47], "img": "al12", "d": "Plato con 12 alitas.", "o": ["G4", "SOPA", "SALSA"]},
+    {"id": "alcono", "n": "Cono de alitas", "pr": [24, 26], "img": "alcono", "d": "Alitas en cono.", "o": ["G4", "SALSA"]}
+   ]},
+   {"id": "pipocas", "name": "Pipocas", "img": "pcono", "items": [
+    {"id": "pplato", "n": "Plato de pipocas", "pr": [37, 39], "img": "pplato", "d": "Plato de pipocas de pollo.", "o": ["G4", "SOPA", "SALSA"]},
+    {"id": "pcono", "n": "Cono de pipocas", "pr": [21, 23], "img": "pcono", "d": "Pipocas de pollo en cono.", "o": ["G4", "SALSA"]}
+   ]},
+   {"id": "salchi", "name": "Salchipollo", "img": "img_sp", "items": [
+    {"id": "sp", "n": "Salchipollo", "pr": [31, 34], "img": "img_sp", "d": "Salchicha y una presa.", "o": ["P1", "G4", "SALSA"]},
+    {"id": "spd", "n": "Salchipollo doble", "pr": [34, 37], "img": "img_spd", "d": "Salchicha y dos presas.", "o": ["P2", "G4", "SALSA"]},
+    {"id": "sal", "n": "Salchialitas (cono)", "pr": [26, 27], "img": "sal", "d": "Salchicha y alitas en cono.", "o": ["G4", "SALSA"]},
+    {"id": "scono", "n": "Salchicono", "pr": [17, 18], "img": "scono", "d": "Salchicha en cono.", "o": ["G4", "SALSA"]}
+   ]},
+   {"id": "cuellos", "name": "Cuellitos", "img": "img_c4", "items": [
+    {"id": "c2", "n": "2 cuellitos", "msg": "Plato de 2 cuellitos", "pr": [11, null], "img": "img_c2", "d": "Plato con 2 cuellitos.", "o": ["G3", "SOPA", "SALSA"]},
+    {"id": "c4", "n": "4 cuellitos", "msg": "Plato de 4 cuellitos", "pr": [16, null], "img": "img_c4", "d": "Plato con 4 cuellitos.", "o": ["G3", "SOPA", "SALSA"]},
+    {"id": "c6", "n": "6 cuellitos", "msg": "Plato de 6 cuellitos", "pr": [22, null], "img": "img_c6", "d": "Plato con 6 cuellitos.", "o": ["G3", "SOPA", "SALSA"]},
+    {"id": "c1", "n": "Cuellito suelto", "pr": 4, "img": "img_c1", "d": "Un cuellito, sin acompañamiento.", "o": []}
+   ]},
+   {"id": "porciones", "name": "Porciones", "img": "papa", "items": [
+    {"id": "ppapa", "n": "Porción de papa", "pr": 13, "img": "papa", "d": "Papas fritas.", "o": []},
+    {"id": "parroz", "n": "Porción de arroz", "pr": 11, "img": "arroz", "d": "Porción de arroz.", "o": []},
+    {"id": "pfideo", "n": "Porción de fideo", "pr": 11, "img": "fideo", "d": "Porción de fideo.", "o": []},
+    {"id": "ppostre", "n": "Porción de plátano frito", "msg": "Porción de postre (plátano frito)", "pr": 8, "img": "postre", "d": "Plato de plátanos fritos (en la carta figura como \"postre\").", "o": []}
+   ]},
+   {"id": "bebidas", "name": "Fresco hervido", "img": "bebida_lim", "items": [
+    {"id": "lim", "n": "Limonada", "pr": 6, "img": "bebida_lim", "d": "Fresco hervido de limón.", "o": []},
+    {"id": "dur", "n": "Durazno", "pr": 6, "img": "bebida_dur", "d": "Fresco hervido de durazno.", "o": []},
+    {"id": "moc", "n": "Mocochinchi", "pr": 6, "img": "bebida_moc", "d": "Fresco hervido de mocochinchi.", "o": []}
+   ]}
+  ]},
+  "cafe": {"name": "Café Vital", "short": "CAFÉ VITAL", "sub": "Esencia Vital Café", "cats": [
+   {"id": "sand", "name": "Sándwiches", "img": "palta", "items": [
+    {"id": "palta", "n": "Sándwich de palta", "pr": 8, "img": "palta", "d": "Palta, tomate y lechuga.", "o": ["ADER"]},
+    {"id": "huevo", "fav": true, "n": "Sándwich de huevo", "pr": 6, "img": "huevo", "d": "Huevo frito, tomate y lechuga.", "o": ["ADER"]},
+    {"id": "mortadela", "n": "Sándwich de mortadela", "pr": 5, "img": "mortadela", "d": "Mortadela, tomate y lechuga.", "o": ["ADER"]},
+    {"id": "mpollo", "n": "Sándwich de molida de pollo", "pr": 9, "img": "mpollo", "d": "Molida de pollo, tomate y lechuga.", "o": ["ADER"]},
+    {"id": "mres", "n": "Sándwich de molida de res", "pr": 9, "img": "mres", "d": "Molida de res, tomate y lechuga.", "o": ["ADER"]},
+    {"id": "asado", "fav": true, "n": "Sándwich de asado", "pr": 10, "img": "asado", "d": "Carne asada, tomate y lechuga.", "o": ["ADER"]},
+    {"id": "hotdog", "n": "Hot dog", "pr": 8, "img": "hotdog", "d": "Salchicha en pan con salsas.", "o": ["ADER"]},
+    {"id": "hambur", "n": "Hamburguesa", "pr": 8, "img": "hambur", "nuevo": true, "d": "Carne, tomate, lechuga y salsas.", "o": ["ADER"]}
+   ]},
+   {"id": "desa", "name": "Desayunos", "img": "desayuno", "items": [
+    {"id": "yung", "n": "Desayuno yungueño", "pr": 25, "img": "desayuno", "nuevo": true, "d": "Arroz, un pedazo de carne, huevo, plátano frito y su café.", "o": ["AZ_DES"]}
+   ]},
+   {"id": "cal", "name": "Calientes", "img": "cafe", "items": [
+    {"id": "cafe", "n": "Café", "pr": 5, "img": "cafe", "d": "Café caliente.", "o": ["AZUCAR"]},
+    {"id": "te", "n": "Té", "pr": 5, "img": "te", "d": "Té caliente.", "o": ["AZUCAR"]},
+    {"id": "mate", "n": "Mate", "pr": 5, "img": "mate", "d": "Elige tu sabor.", "o": ["MATE", "AZUCAR"]},
+    {"id": "cocoa", "n": "Cocoa", "pr": 5, "img": "cocoa", "d": "Cocoa caliente.", "o": ["AZUCAR"]}
+   ]},
+   {"id": "jug", "name": "Jugos", "img": "frutilla", "items": [
+    {"id": "frutilla", "n": "Jugo de frutilla", "pr": 9, "img": "frutilla", "d": "Con leche o con agua.", "o": ["BASE", "AZUCAR"]},
+    {"id": "platano", "fav": true, "n": "Jugo de plátano", "pr": 8, "img": "platano", "d": "Con leche o con agua.", "o": ["BASE", "AZUCAR"]},
+    {"id": "papaya", "n": "Jugo de papaya", "pr": 9, "img": "papaya", "d": "Con leche o con agua.", "o": ["BASE", "AZUCAR"]}
+   ]},
+   {"id": "fra", "name": "Frappés", "img": "frcafe", "items": [
+    {"id": "fr2x1", "n": "Frappé 2x1 de café", "pr": 15, "img": "fr2x1", "badge": "2 x 15 Bs", "d": "Promo: dos frappés de café por 15 Bs. Ahorras 5 Bs.", "o": []},
+    {"id": "fcafe", "n": "Frappé de café", "pr": 10, "img": "frcafe", "d": "Un frappé helado de café.", "o": []},
+    {"id": "frfrut", "n": "Frappé de frutilla", "pr": 10, "img": "frfrut", "d": "Frappé helado de frutilla.", "o": []},
+    {"id": "froreo", "n": "Frappé de Oreo", "pr": 10, "img": "froreo", "d": "Frappé helado con galleta Oreo.", "o": []}
+   ]}
+  ]}
+ }
+}
